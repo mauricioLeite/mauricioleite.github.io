@@ -140,7 +140,7 @@ Similar a adição, mas exige uma atenção para evitar que ocorra _underflow_ q
 Operação que retorna o inverso aditivo \(b(x)\) de um polinômio \(a(x)\),  coeficiente a coeficiente, tal que \(a(x) + b(x) \equiv 0 \pmod{q}\).
  ``` python
  def negation(a, q):
-	return [0 if a[i] == 0 else q - b[i] for i in range(len(a))]
+	return [0 if a[i] == 0 else q - a[i] for i in range(len(a))]
  ```
 
 ### Multiplicação por escalar
@@ -172,8 +172,8 @@ $$
 	d = [0] * (2*n-1)
 	for i in range(n):
 		for j in range(n):
-			d[i + j] = (d[i + j] + a[i] + b[j]) % q
-	return b
+			d[i + j] = (d[i + j] + a[i] * b[j]) % q
+	return d
  ```
 
 #### Redução via Convolução Cíclica ou Negacíclica
